@@ -5,3 +5,10 @@ const f32 max = 0x1.fffffep127F;
 const f32 inf = 1.0F / 0.0F;
 const f32 nan = 0.0F / 0.0F;
 const u8 width = 32;
+
+fn bool isnan(f32 f) { return f != f; }
+fn bool signbit(f32 f) { u32 u = *(u32*)&f; return (u >> 31) & 1; }
+fn i32 fpclassify(f32 f) @(cname="__fpclassifyf");
+fn i32 isfinite(f32 f) @(cname="__isfinitef");
+fn i32 isinf(f32 f) @(cname="__isinff");
+fn i32 isnormal(f32 f) @(cname="__isnormalf");

@@ -355,6 +355,10 @@ public fn bool TypeRef.isPointerTo(const TypeRef* r, u32 ptr_idx) {
     return (r.flags.num_ptrs == 1 && r.flags.num_arrays == 0 && r.isUser());
 }
 
+fn bool TypeRef.isBuiltinType(const TypeRef* r) {
+    return (r.flags.kind == TypeRefKind.Builtin && !r.flags.num_ptrs && !r.flags.num_arrays);
+}
+
 public fn BuiltinKind TypeRef.getBuiltinKind(const TypeRef* r) {
     return r.flags.builtin_kind;
 }

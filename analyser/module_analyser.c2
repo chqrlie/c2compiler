@@ -439,7 +439,7 @@ fn void Analyser.handleStructFunc(void* arg, FunctionDecl* fd) {
                 }
                 return;
             }
-            if (!decl.isStructType() && !decl.isEnum()) {
+            if (!decl.isStructType() && !decl.isEnum() && !decl.isBuiltin()) {
                 ma.error(prefix.loc, "%s", msg);
                 return;
             }

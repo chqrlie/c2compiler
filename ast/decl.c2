@@ -167,6 +167,15 @@ public fn bool Decl.isImport(const Decl* d) {
     return d.getKind() == Import;
 }
 
+public fn bool Decl.isBuiltin(const Decl* d) {
+    if (d.getKind() == DeclKind.AliasType) {
+        AliasTypeDecl* ad = (AliasTypeDecl*)d;
+        TypeRef *t = ad.getTypeRef();
+        return t.isBuiltinType();
+    }
+    return false;
+}
+
 public fn bool Decl.isEnum(const Decl* d) {
     return d.getKind() == EnumType;
 }

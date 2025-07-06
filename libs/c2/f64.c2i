@@ -5,3 +5,10 @@ const f64 max = 0x1.fffffffffffffp1023;
 const f64 inf = 1.0 / 0.0;
 const f64 nan = 0.0 / 0.0;
 const u8 width = 32;
+
+fn bool isnan(f64 d) { return d != d; }
+fn bool signbit(f64 d) { u64 u = *(u64*)&d; return (u >> 63) & 1; }
+fn i32 fpclassify(f64 f) @(cname="__fpclassifyd");
+fn i32 isfinite(f64 f) @(cname="__isfinited");
+fn i32 isinf(f64 f) @(cname="__isinfd");
+fn i32 isnormal(f64 f) @(cname="__isnormald");
